@@ -16,12 +16,12 @@ param(
   [Parameter(Position = 0)][ValidateSet('install', 'bundle', 'uninstall', 'help')][string]$Command = 'help',
   [Parameter(Position = 1)][string]$BundleOut,
   [string]$Offline,
-  [int]$Port = $(if ($env:VDBA_PORT) { [int]$env:VDBA_PORT } else { 8090 }),
-  [string]$Tag = $(if ($env:VDBA_TAG) { $env:VDBA_TAG } else { '0.16.4' }),
-  [string]$Image = $(if ($env:VDBA_IMAGE) { $env:VDBA_IMAGE } else { 'atyadb-control' }),
-  [string]$Name = $(if ($env:VDBA_NAME) { $env:VDBA_NAME } else { 'atyadb-control' }),
-  [string]$Volume = $(if ($env:VDBA_VOLUME) { $env:VDBA_VOLUME } else { 'atyadb-control-data' }),
-  [string]$Registry = $(if ($env:VDBA_REGISTRY) { $env:VDBA_REGISTRY } else { 'atyadb' })
+  [int]$Port = $(if ($env:ATYADB_PORT) { [int]$env:ATYADB_PORT } else { 8090 }),
+  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '0.16.4' }),
+  [string]$Image = $(if ($env:ATYADB_IMAGE) { $env:ATYADB_IMAGE } else { 'atyadb-control' }),
+  [string]$Name = $(if ($env:ATYADB_NAME) { $env:ATYADB_NAME } else { 'atyadb-control' }),
+  [string]$Volume = $(if ($env:ATYADB_VOLUME) { $env:ATYADB_VOLUME } else { 'atyadb-control-data' }),
+  [string]$Registry = $(if ($env:ATYADB_REGISTRY) { $env:ATYADB_REGISTRY } else { 'atyadb' })
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,7 +46,7 @@ Usage:
   .\install-control.ps1 bundle  [out.tgz]
   .\install-control.ps1 uninstall
 
-Environment overrides: VDBA_IMAGE, VDBA_TAG, VDBA_PORT, VDBA_NAME, VDBA_VOLUME, VDBA_REGISTRY
+Environment overrides: ATYADB_IMAGE, ATYADB_TAG, ATYADB_PORT, ATYADB_NAME, ATYADB_VOLUME, ATYADB_REGISTRY
 "@ | Write-Host
 }
 

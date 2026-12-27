@@ -29,16 +29,16 @@ Register AtyaDB Control as a confidential OIDC client with your provider, set th
 
 | Variable | What it does |
 | --- | --- |
-| `VDBA_SSO_ENABLED` | `1` to turn SSO on. |
-| `VDBA_SSO_ISSUER` | Your provider's issuer URL (the base of its `/.well-known/openid-configuration`). |
-| `VDBA_SSO_CLIENT_ID` | The client ID you registered. |
-| `VDBA_SSO_CLIENT_SECRET` | The client secret (keep it in a secret, not in an image). |
-| `VDBA_SSO_REDIRECT_URL` | `https://<your-host>/api/auth/sso/callback`. |
-| `VDBA_SSO_DEFAULT_ROLE` | Role for anyone who signs in without a mapped group. Default `viewer`. |
-| `VDBA_SSO_ROLE_CLAIM` | The token claim holding the person's groups. Default `groups`. |
-| `VDBA_SSO_ROLE_MAP` | Map groups to roles, e.g. `dba-admins=admin,dba-ops=operator`. A mapped group can only *raise* the default role, never lower it. |
-| `VDBA_SSO_ALLOWED_DOMAINS` | Optional comma-separated e-mail domains allowed to sign in, e.g. `example.com`. |
-| `VDBA_SSO_PASSWORD_LOGIN` | `0` to hide the password form and require SSO (keep `1` for a break-glass path). |
+| `ATYADB_SSO_ENABLED` | `1` to turn SSO on. |
+| `ATYADB_SSO_ISSUER` | Your provider's issuer URL (the base of its `/.well-known/openid-configuration`). |
+| `ATYADB_SSO_CLIENT_ID` | The client ID you registered. |
+| `ATYADB_SSO_CLIENT_SECRET` | The client secret (keep it in a secret, not in an image). |
+| `ATYADB_SSO_REDIRECT_URL` | `https://<your-host>/api/auth/sso/callback`. |
+| `ATYADB_SSO_DEFAULT_ROLE` | Role for anyone who signs in without a mapped group. Default `viewer`. |
+| `ATYADB_SSO_ROLE_CLAIM` | The token claim holding the person's groups. Default `groups`. |
+| `ATYADB_SSO_ROLE_MAP` | Map groups to roles, e.g. `dba-admins=admin,dba-ops=operator`. A mapped group can only *raise* the default role, never lower it. |
+| `ATYADB_SSO_ALLOWED_DOMAINS` | Optional comma-separated e-mail domains allowed to sign in, e.g. `example.com`. |
+| `ATYADB_SSO_PASSWORD_LOGIN` | `0` to hide the password form and require SSO (keep `1` for a break-glass path). |
 
 Only verified e-mail addresses are accepted. On first sign-in a matching local account (same e-mail) is linked; otherwise an account is created automatically with the mapped role. Each sign-in re-syncs the role from your provider, so group changes take effect on the next login — without ever removing your last administrator. Keep at least one local admin password for emergencies.
 

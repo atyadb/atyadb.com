@@ -73,16 +73,16 @@ Register AtyaDB Sight as a confidential OIDC client with your provider, set the 
 
 | Variable | What it does |
 | --- | --- |
-| `DBPULSE_SSO_ENABLED` | `1` to turn SSO on. |
-| `DBPULSE_SSO_ISSUER` | Your provider's issuer URL (the base of its `/.well-known/openid-configuration`). |
-| `DBPULSE_SSO_CLIENT_ID` | The client ID you registered. |
-| `DBPULSE_SSO_CLIENT_SECRET` | The client secret (keep it in a secret, not in an image). |
-| `DBPULSE_SSO_REDIRECT_URL` | `https://<your-host>/api/auth/sso/callback`. |
-| `DBPULSE_SSO_DEFAULT_ROLE` | Role for anyone without a mapped group: `viewer` (default) or `admin`. |
-| `DBPULSE_SSO_ROLE_CLAIM` | The token claim holding the person's groups. Default `groups`. |
-| `DBPULSE_SSO_ROLE_MAP` | Map a group to `admin`, e.g. `dba-admins=admin`. A mapped group can only *raise* the default role, never lower it. |
-| `DBPULSE_SSO_ALLOWED_DOMAINS` | Optional comma-separated e-mail domains allowed to sign in, e.g. `example.com`. |
-| `DBPULSE_SSO_PASSWORD_LOGIN` | `0` to hide the password form and require SSO (keep `1` for a break-glass path). |
+| `ATYADB_SSO_ENABLED` | `1` to turn SSO on. |
+| `ATYADB_SSO_ISSUER` | Your provider's issuer URL (the base of its `/.well-known/openid-configuration`). |
+| `ATYADB_SSO_CLIENT_ID` | The client ID you registered. |
+| `ATYADB_SSO_CLIENT_SECRET` | The client secret (keep it in a secret, not in an image). |
+| `ATYADB_SSO_REDIRECT_URL` | `https://<your-host>/api/auth/sso/callback`. |
+| `ATYADB_SSO_DEFAULT_ROLE` | Role for anyone without a mapped group: `viewer` (default) or `admin`. |
+| `ATYADB_SSO_ROLE_CLAIM` | The token claim holding the person's groups. Default `groups`. |
+| `ATYADB_SSO_ROLE_MAP` | Map a group to `admin`, e.g. `dba-admins=admin`. A mapped group can only *raise* the default role, never lower it. |
+| `ATYADB_SSO_ALLOWED_DOMAINS` | Optional comma-separated e-mail domains allowed to sign in, e.g. `example.com`. |
+| `ATYADB_SSO_PASSWORD_LOGIN` | `0` to hide the password form and require SSO (keep `1` for a break-glass path). |
 
 Only verified e-mail addresses are accepted. On first sign-in a matching local account (same e-mail) is linked; otherwise an account is created automatically with the mapped role. Each sign-in re-syncs the role from your provider, without ever removing your last admin. Sign-in is still protected by HTTPS; put the hub behind HTTPS if people reach it over a network.
 
