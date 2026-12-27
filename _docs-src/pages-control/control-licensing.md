@@ -23,6 +23,8 @@ Paying for a year gives you two months free. Full pricing is on the [pricing pag
 2. **Request a licence.** Pick a plan and email us your details; we send an invoice or payment link.
 3. **Activate your key.** You receive a signed key. In the app, open **Settings → Licences → Register key**, paste it, and your allowance goes up immediately.
 
+![The Licences page: plan allowance, key coverage and the Agentic AI add-on](img/control-licences.webp)
+
 !!! note "Offline and private"
     Keys are cryptographically signed and checked by your own server **without contacting us**. Your data stays in your network. Register another key at any time to raise your allowance — the app adds up all valid keys.
 
