@@ -24,6 +24,8 @@ The new allowance applies at once. Keys add up, so you can register another one 
 
 Keys are checked on the hub itself. It never contacts a licence server, so keys also work offline.
 
+![The Licences page: free allowance, registered keys and per-engine usage](img/licences.webp)
+
 ## What counts as an instance
 
 Every registered instance counts once. Each replica, cluster member and RAC instance that you register counts as one.
