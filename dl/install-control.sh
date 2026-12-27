@@ -11,12 +11,12 @@
 # network with an executor login. The bundle is the offline equivalent of a package repository.
 set -euo pipefail
 
-IMAGE="${VDBA_IMAGE:-atyadb-control}"
-TAG="${VDBA_TAG:-0.16.4}"
-PORT="${VDBA_PORT:-8090}"
-NAME="${VDBA_NAME:-atyadb-control}"
-VOLUME="${VDBA_VOLUME:-atyadb-control-data}"
-REGISTRY="${VDBA_REGISTRY:-atyadb}"   # Docker Hub; override for a private/offline registry
+IMAGE="${ATYADB_IMAGE:-atyadb-control}"
+TAG="${ATYADB_TAG:-0.16.4}"
+PORT="${ATYADB_PORT:-8090}"
+NAME="${ATYADB_NAME:-atyadb-control}"
+VOLUME="${ATYADB_VOLUME:-atyadb-control-data}"
+REGISTRY="${ATYADB_REGISTRY:-atyadb}"   # Docker Hub; override for a private/offline registry
 OFFLINE=""
 
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
@@ -45,7 +45,7 @@ Options for 'install':
   --registry R       Registry to pull from (default ${REGISTRY})
   --name  N          Container name (default ${NAME})
 
-Environment overrides: VDBA_IMAGE, VDBA_TAG, VDBA_PORT, VDBA_NAME, VDBA_VOLUME, VDBA_REGISTRY
+Environment overrides: ATYADB_IMAGE, ATYADB_TAG, ATYADB_PORT, ATYADB_NAME, ATYADB_VOLUME, ATYADB_REGISTRY
 EOF
 }
 

@@ -159,43 +159,43 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DBPULSE_SSO_ENABLED</code></td>
+<td><code>ATYADB_SSO_ENABLED</code></td>
 <td><code>1</code> to turn SSO on.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_ISSUER</code></td>
+<td><code>ATYADB_SSO_ISSUER</code></td>
 <td>Your provider's issuer URL (the base of its <code>/.well-known/openid-configuration</code>).</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_CLIENT_ID</code></td>
+<td><code>ATYADB_SSO_CLIENT_ID</code></td>
 <td>The client ID you registered.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_CLIENT_SECRET</code></td>
+<td><code>ATYADB_SSO_CLIENT_SECRET</code></td>
 <td>The client secret (keep it in a secret, not in an image).</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_REDIRECT_URL</code></td>
+<td><code>ATYADB_SSO_REDIRECT_URL</code></td>
 <td><code>https://&lt;your-host&gt;/api/auth/sso/callback</code>.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_DEFAULT_ROLE</code></td>
+<td><code>ATYADB_SSO_DEFAULT_ROLE</code></td>
 <td>Role for anyone without a mapped group: <code>viewer</code> (default) or <code>admin</code>.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_ROLE_CLAIM</code></td>
+<td><code>ATYADB_SSO_ROLE_CLAIM</code></td>
 <td>The token claim holding the person's groups. Default <code>groups</code>.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_ROLE_MAP</code></td>
+<td><code>ATYADB_SSO_ROLE_MAP</code></td>
 <td>Map a group to <code>admin</code>, e.g. <code>dba-admins=admin</code>. A mapped group can only <em>raise</em> the default role, never lower it.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_ALLOWED_DOMAINS</code></td>
+<td><code>ATYADB_SSO_ALLOWED_DOMAINS</code></td>
 <td>Optional comma-separated e-mail domains allowed to sign in, e.g. <code>example.com</code>.</td>
 </tr>
 <tr>
-<td><code>DBPULSE_SSO_PASSWORD_LOGIN</code></td>
+<td><code>ATYADB_SSO_PASSWORD_LOGIN</code></td>
 <td><code>0</code> to hide the password form and require SSO (keep <code>1</code> for a break-glass path).</td>
 </tr>
 </tbody>
