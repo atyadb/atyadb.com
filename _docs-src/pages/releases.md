@@ -12,6 +12,7 @@ Pin a version number in production. The `latest` tag moves with each release.
 ## 6.9.0
 
 - **Single sign-on (SSO).** Optional OpenID Connect sign-on: point AtyaDB Sight at your own identity provider (Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider) and map groups to the Admin and Viewer roles. It is off until you configure it, and the hub's own accounts keep working alongside it as a break-glass path. Point AtyaDB Sight and AtyaDB Control at the same provider for one sign-on across both. See [Single sign-on](admin.html#single-sign-on-sso).
+- **Environment variables renamed to `ATYADB_*`.** Settings that were `DBPULSE_*` are now `ATYADB_*` (for example `ATYADB_AUTH`, `ATYADB_PORT`). The old `DBPULSE_*` names are still read, so existing deployments keep working unchanged; use the new names for anything you set up now. See [Configuration](configuration.html).
 
 ## 6.8.0
 
