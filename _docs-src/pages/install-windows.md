@@ -1,7 +1,13 @@
 title: Install on Windows
 desc: Install AtyaDB Sight on Windows with Docker Desktop and the PowerShell installer.
 
-You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), running with Linux containers, which is its default.
+## Prerequisites
+
+Before you run the installer, make sure:
+
+- **Docker Desktop is installed _and running_.** AtyaDB Sight runs as a container, so [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) must be installed and started — its tray icon showing **Running** — with Linux containers (the default). "Installed but not started" is the most common cause of a failed install; the installer now stops with a clear message if the engine is not running.
+- **Host port 8080 is free.** That is the default. If another program already uses it — including a legacy `dbpulse-hub` container from before the rename — the installer stops and names what holds the port. Free it, or choose another port with `-Port <N>`.
+- **You run PowerShell from the folder where you downloaded `install.ps1`** (for example your Downloads folder), not `C:\Windows\System32`. Otherwise `.\install.ps1` is "not recognized".
 
 ## Use the installer script
 
@@ -21,7 +27,7 @@ The script pulls the image, starts the hub, waits until it is healthy, then prin
 | `-Registry R` | Pull from your own registry | `atyadb` on Docker Hub |
 | `-Offline FILE` | Load the image from a [bundle](install-offline.html) | |
 
-If port 8080 is taken, choose another: `.\install.ps1 install -Port 9000`.
+If port 8080 is taken, choose another: `.\install.ps1 install -Port 9000`. The installer tells you which container or process holds a busy port; a leftover `dbpulse-hub` container from before the rename can be removed with `docker rm -f dbpulse-hub` (its data volume is kept).
 
 ## Use Docker directly
 
