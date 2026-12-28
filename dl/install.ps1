@@ -41,6 +41,13 @@ function Need-Docker {
   }
 }
 
+function Assert-PortValid($p) {
+  # Checked first, before anything is downloaded or an existing container is removed.
+  if ($p -lt 1 -or $p -gt 65535) {
+    Die "Port must be between 1 and 65535, but it is $p. For example:`n       .\install.ps1 install -Port 9000"
+  }
+}
+
 function Assert-PortFree($p) {
   # Prerequisite 3: the host port must be free. Name the Docker container holding it (e.g. a
   # legacy 'dbpulse-hub' container from before the rename) so the fix is obvious.
@@ -91,6 +98,7 @@ function Invoke-Bundle {
 }
 
 function Invoke-Install {
+  Assert-PortValid $Port
   Need-Docker
   $img = Ref
   if ($Offline) {
