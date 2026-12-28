@@ -30,11 +30,30 @@ function Die($m) { Write-Host "error: $m" -ForegroundColor Red; exit 1 }
 function Ref { if ($Registry) { "$Registry/$Image`:$Tag" } else { "$Image`:$Tag" } }
 
 function Need-Docker {
+  # Prerequisite 1: Docker Desktop must be installed.
   if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    Die "Docker is not installed. Install Docker Desktop first: https://docs.docker.com/desktop/install/windows-install/"
+    Die "Docker Desktop is required but is not installed. Install it first, then re-run this installer:`n       https://docs.docker.com/desktop/install/windows-install/"
   }
-  docker info *> $null
-  if ($LASTEXITCODE -ne 0) { Die "Cannot talk to the Docker daemon. Start Docker Desktop and try again." }
+  # Prerequisite 2: the Docker engine must be running (not just installed).
+  & { $ErrorActionPreference = 'SilentlyContinue'; docker info 2>&1 | Out-Null }
+  if ($LASTEXITCODE -ne 0) {
+    Die "Docker Desktop is installed but not running. Start Docker Desktop, wait until it reports 'Running', then re-run this installer."
+  }
+}
+
+function Assert-PortFree($p) {
+  # Prerequisite 3: the host port must be free. Name the Docker container holding it (e.g. a
+  # legacy 'virtual-dba' container from before the rename) so the fix is obvious.
+  $busy = (docker ps --filter "publish=$p" --format '{{.Names}}' 2>$null | Select-Object -First 1)
+  if ($busy) {
+    Die "Port $p is already used by Docker container '$busy'. Either stop it (docker rm -f $busy) or pick another port:`n       .\install-control.ps1 install -Port <N>"
+  }
+  try {
+    if (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) {
+      Die "Port $p is already in use on this machine. Pick another port:`n       .\install-control.ps1 install -Port <N>"
+    }
+  }
+  catch { }
 }
 
 function Show-Usage {
@@ -93,6 +112,8 @@ function Invoke-Install {
     Say "Removing existing container $Name (the data volume $Volume is kept) ..."
     docker rm -f $Name *> $null
   }
+
+  Assert-PortFree $Port
 
   Say "Starting AtyaDB Control ..."
   docker run -d --name $Name -p "$($Port):8090" `

@@ -30,11 +30,30 @@ function Die($m) { Write-Host "error: $m" -ForegroundColor Red; exit 1 }
 function Ref { if ($Registry) { "$Registry/$Image`:$Tag" } else { "$Image`:$Tag" } }
 
 function Need-Docker {
+  # Prerequisite 1: Docker Desktop must be installed.
   if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    Die "Docker is not installed. Install Docker Desktop first: https://docs.docker.com/desktop/install/windows-install/"
+    Die "Docker Desktop is required but is not installed. Install it first, then re-run this installer:`n       https://docs.docker.com/desktop/install/windows-install/"
   }
-  docker info *> $null
-  if ($LASTEXITCODE -ne 0) { Die "Cannot talk to the Docker daemon. Start Docker Desktop and try again." }
+  # Prerequisite 2: the Docker engine must be running (not just installed).
+  & { $ErrorActionPreference = 'SilentlyContinue'; docker info 2>&1 | Out-Null }
+  if ($LASTEXITCODE -ne 0) {
+    Die "Docker Desktop is installed but not running. Start Docker Desktop, wait until it reports 'Running', then re-run this installer."
+  }
+}
+
+function Assert-PortFree($p) {
+  # Prerequisite 3: the host port must be free. Name the Docker container holding it (e.g. a
+  # legacy 'dbpulse-hub' container from before the rename) so the fix is obvious.
+  $busy = (docker ps --filter "publish=$p" --format '{{.Names}}' 2>$null | Select-Object -First 1)
+  if ($busy) {
+    Die "Port $p is already used by Docker container '$busy'. Either stop it (docker rm -f $busy) or pick another port:`n       .\install.ps1 install -Port <N>"
+  }
+  try {
+    if (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) {
+      Die "Port $p is already in use on this machine. Pick another port:`n       .\install.ps1 install -Port <N>"
+    }
+  }
+  catch { }
 }
 
 function Show-Usage {
@@ -96,6 +115,8 @@ function Invoke-Install {
     docker rm -f $Name *> $null
   }
 
+  Assert-PortFree $Port
+
   Say "Starting the hub ..."
   docker run -d --name $Name -p "$($Port):8080" `
     -e ATYADB_AUTH=1 -e ATYADB_COOKIE_SECURE=auto `
@@ -104,8 +125,14 @@ function Invoke-Install {
 
   Say "Waiting for the hub to become healthy ..."
   foreach ($i in 1..30) {
-    docker exec $Name python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health')" *> $null
-    if ($LASTEXITCODE -eq 0) { break }
+    $h = (docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $Name 2>$null)
+    if ($h -eq 'healthy') { break }
+    if ($h -eq 'none') {
+      # image has no healthcheck; fall back to a quiet HTTP probe (2>$null so a
+      # not-ready-yet traceback is not promoted to a fatal error under -EA Stop)
+      docker exec $Name python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health')" 2>$null | Out-Null
+      if ($LASTEXITCODE -eq 0) { break }
+    }
     Start-Sleep -Seconds 2
   }
 

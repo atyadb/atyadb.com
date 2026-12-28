@@ -71,7 +71,13 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Windows</h1>
-<p>You need <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, running with Linux containers, which is its default.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before you run the installer, make sure:</p>
+<ul>
+<li><strong>Docker Desktop is installed <em>and running</em>.</strong> AtyaDB Sight runs as a container, so <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> must be installed and started — its tray icon showing <strong>Running</strong> — with Linux containers (the default). "Installed but not started" is the most common cause of a failed install; the installer now stops with a clear message if the engine is not running.</li>
+<li><strong>Host port 8080 is free.</strong> That is the default. If another program already uses it — including a legacy <code>dbpulse-hub</code> container from before the rename — the installer stops and names what holds the port. Free it, or choose another port with <code>-Port &lt;N&gt;</code>.</li>
+<li><strong>You run PowerShell from the folder where you downloaded <code>install.ps1</code></strong> (for example your Downloads folder), not <code>C:\Windows\System32</code>. Otherwise <code>.\install.ps1</code> is "not recognized".</li>
+</ul>
 <h2 id="use-the-installer-script">Use the installer script</h2>
 <pre><code class="language-powershell">Invoke-WebRequest https://atyadb.com/dl/install.ps1 -OutFile install.ps1
 notepad install.ps1        # read it before you run it
@@ -114,7 +120,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </tr>
 </tbody>
 </table></div>
-<p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>.</p>
+<p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>. The installer tells you which container or process holds a busy port; a leftover <code>dbpulse-hub</code> container from before the rename can be removed with <code>docker rm -f dbpulse-hub</code> (its data volume is kept).</p>
 <h2 id="use-docker-directly">Use Docker directly</h2>
 <pre><code class="language-powershell">docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
 docker exec atyadb-sight cat /data/first-admin-token.txt
@@ -130,7 +136,7 @@ docker exec atyadb-sight cat /data/first-admin-token.txt
 <p>The data volume is kept. <code>docker volume rm atyadb-sight-data</code> deletes it for good.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-linux.html"><small>Previous</small>Linux</a><a class="nx" href="install-kubernetes.html"><small>Next</small>Kubernetes</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#prerequisites">Prerequisites</a><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>

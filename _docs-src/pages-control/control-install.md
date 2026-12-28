@@ -23,7 +23,9 @@ sh install-control.sh install
 
 ## Windows
 
-Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) with the WSL 2 backend, then run the PowerShell installer:
+**Prerequisites:** [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) installed **and running** (tray icon showing *Running*) with the WSL 2 backend; host **port 8090** free (the installer stops and names any container or process already using it — a legacy `virtual-dba` container from before the rename can be removed with `docker rm -f virtual-dba`, or pass `-Port <N>`); and run PowerShell from the folder where you downloaded `install-control.ps1`, not `C:\Windows\System32`.
+
+Then run the PowerShell installer:
 
 ```powershell
 Invoke-WebRequest https://atyadb.com/dl/install-control.ps1 -OutFile install-control.ps1
