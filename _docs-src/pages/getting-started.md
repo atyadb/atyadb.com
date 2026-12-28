@@ -16,7 +16,7 @@ docker run -d --name atyadb-sight \
   -p 8080:8080 \
   -v atyadb-sight-data:/data \
   --restart unless-stopped \
-  atyadb/atyadb-sight:6.8.0
+  atyadb/atyadb-sight:6.9.0
 ```
 
 In Windows PowerShell, put the command on one line without the backslashes.

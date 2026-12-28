@@ -8,7 +8,7 @@ Many collection settings can also be changed in the hub under **Settings → Pre
 ## Generate an encryption key
 
 ```bash
-docker run --rm atyadb/atyadb-sight:6.8.0 \
+docker run --rm atyadb/atyadb-sight:6.9.0 \
   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
@@ -108,7 +108,7 @@ Set `ATYADB_DEMO=1` to run the hub against 12 simulated instances with a week of
 ```bash
 docker run -d --name atyadb-sight-demo -p 8090:8080 \
   -e ATYADB_DEMO=1 -v atyadb-sight-demo:/data \
-  atyadb/atyadb-sight:6.8.0
+  atyadb/atyadb-sight:6.9.0
 ```
 
 Open `http://localhost:8090`. `ATYADB_DEMO_DAYS` sets how much history is created, from 1 to 14 days.

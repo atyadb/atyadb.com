@@ -16,7 +16,7 @@ docker run -d --name atyadb-control \
   -p 8090:8090 \
   -v atyadb-control-data:/data \
   --restart unless-stopped \
-  atyadb/atyadb-control:0.16.4
+  atyadb/atyadb-control:0.17.0
 ```
 
 In Windows PowerShell, put the command on one line without the backslashes, or use the [installer script](control-install.html#windows).

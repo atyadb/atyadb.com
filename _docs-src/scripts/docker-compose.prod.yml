@@ -11,8 +11,8 @@
 
 services:
   atyadb-sight:
-    # From a private registry: <your-registry>/atyadb-sight:6.8.0
-    image: atyadb/atyadb-sight:6.8.0
+    # From a private registry: <your-registry>/atyadb-sight:6.9.0
+    image: atyadb/atyadb-sight:6.9.0
     environment:
       ATYADB_AUTH: "1"                    # sign-in on
       ATYADB_COOKIE_SECURE: "auto"        # Secure cookie when the request arrives over HTTPS

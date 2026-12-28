@@ -22,7 +22,7 @@ The script pulls the image, starts the hub, waits until it is healthy, then prin
 | Option | Meaning | Default |
 |---|---|---|
 | `-Port N` | Port on the host | 8080 |
-| `-Tag T` | Image version | 6.8.0 |
+| `-Tag T` | Image version | 6.9.0 |
 | `-Name N` | Container name | `atyadb-sight` |
 | `-Registry R` | Pull from your own registry | `atyadb` on Docker Hub |
 | `-Offline FILE` | Load the image from a [bundle](install-offline.html) | |
@@ -32,7 +32,7 @@ If port 8080 is taken, choose another: `.\install.ps1 install -Port 9000`. The i
 ## Use Docker directly
 
 ```powershell
-docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
+docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.9.0
 docker exec atyadb-sight cat /data/first-admin-token.txt
 ```
 

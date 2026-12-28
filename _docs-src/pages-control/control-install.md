@@ -1,7 +1,7 @@
 title: Install and upgrade
 desc: Install AtyaDB Control with Docker on Linux or Windows, sign in with a setup code, put it behind HTTPS, and upgrade between versions.
 
-AtyaDB Control runs as a single Docker container on **port 8090**, holding its own data in a volume. Nothing is installed on your database servers. The current version is **0.16.4**.
+AtyaDB Control runs as a single Docker container on **port 8090**, holding its own data in a volume. Nothing is installed on your database servers. The current version is **0.17.0**.
 
 ## Linux
 
@@ -10,7 +10,7 @@ docker run -d --name atyadb-control \
   -p 8090:8090 \
   -v atyadb-control-data:/data \
   --restart unless-stopped \
-  atyadb/atyadb-control:0.16.4
+  atyadb/atyadb-control:0.17.0
 ```
 
 Or use the installer script, which pulls the image, starts the container, waits until it is healthy and prints the setup code:
@@ -33,7 +33,7 @@ notepad install-control.ps1        # read it before you run it
 powershell -ExecutionPolicy Bypass -File .\install-control.ps1 install
 ```
 
-It pulls `atyadb/atyadb-control:0.16.4`, starts the container and prints the address and the one-time setup code. Options mirror the Sight installer (`-Port`, `-Tag`, `-Name`, `-Registry`, `-Offline`); the defaults are port 8090, name `atyadb-control`, volume `atyadb-control-data`. The [downloads page](/downloads-control.html) has the installers and release files.
+It pulls `atyadb/atyadb-control:0.17.0`, starts the container and prints the address and the one-time setup code. Options mirror the Sight installer (`-Port`, `-Tag`, `-Name`, `-Registry`, `-Offline`); the defaults are port 8090, name `atyadb-control`, volume `atyadb-control-data`. The [downloads page](/downloads-control.html) has the installers and release files.
 
 ## First sign-in
 
@@ -54,9 +54,9 @@ If people reach AtyaDB Control over a network, run it behind a reverse proxy wit
 Pin a version number in production — the `latest` tag moves with each release. To upgrade, back up the data volume, pull the new image and recreate the container:
 
 ```bash
-docker pull atyadb/atyadb-control:0.16.4
+docker pull atyadb/atyadb-control:0.17.0
 docker rm -f atyadb-control
-docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --restart unless-stopped atyadb/atyadb-control:0.16.4
+docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --restart unless-stopped atyadb/atyadb-control:0.17.0
 ```
 
 Your data is in the `atyadb-control-data` volume, so it survives recreating the container. See the [release notes](control-releases.html) for what changes between versions.
