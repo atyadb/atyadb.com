@@ -77,6 +77,7 @@
 <h2 id="0170">0.17.0</h2>
 <ul>
 <li><strong>Single sign-on (SSO).</strong> Optional OpenID Connect sign-on: point AtyaDB Control at your own identity provider (Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider) and map groups to roles. It is off until you configure it, and password sign-in keeps working alongside it as a break-glass path. Point AtyaDB Control and AtyaDB Sight at the same provider for one sign-on across both. See <a href="control-admin.html#single-sign-on-sso">Single sign-on</a>.</li>
+<li><strong>Environment variables renamed to <code>ATYADB_*</code>.</strong> Settings that were <code>VDBA_*</code> are now <code>ATYADB_*</code>. The old <code>VDBA_*</code> names are still read for backward compatibility, so existing deployments keep working unchanged; use the new names going forward.</li>
 </ul>
 <h2 id="0164">0.16.4</h2>
 <ul>

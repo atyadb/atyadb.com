@@ -125,7 +125,7 @@
   <h2 class="h" id="docker">Get the container image</h2>
   <p class="muted">AtyaDB Control runs as a single container and reaches your databases with an executor login. Pull the image, then follow the install guide to start it.</p>
   <div class="pull">
-    <code id="pullControl">docker pull atyadb/atyadb-control:0.16.4</code>
+    <code id="pullControl">docker pull atyadb/atyadb-control:0.17.0</code>
     <button onclick="copyPull('pullControl',this)">Copy</button>
   </div>
 
@@ -144,7 +144,7 @@
           <select id="fType"><option value="">All</option></select></label>
       </div>
       <div class="dt-ctl">
-        <label>Search <input id="search" type="search" placeholder="e.g. 0.16.4 or Windows" aria-label="Search releases"></label>
+        <label>Search <input id="search" type="search" placeholder="e.g. 0.17.0 or Windows" aria-label="Search releases"></label>
       </div>
     </div>
 
@@ -188,6 +188,9 @@ function copyPull(id, b){ try{ navigator.clipboard.writeText(document.getElement
 
 /* ---- release data (dates from the product release commits) --------------- */
 var RELEASES = [
+  {date:'2026-12-29', version:'0.17.0', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0170'},
+  {date:'2026-12-29', version:'0.17.0', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/control-releases.html#0170'},
+  {date:'2026-12-29', version:'0.17.0', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/control-releases.html#0170'},
   {date:'2026-12-26', version:'0.16.4', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0164'},
   {date:'2026-12-26', version:'0.16.4', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/control-releases.html#0164'},
   {date:'2026-12-26', version:'0.16.4', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/control-releases.html#0164'},
