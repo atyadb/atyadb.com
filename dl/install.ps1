@@ -125,8 +125,14 @@ function Invoke-Install {
 
   Say "Waiting for the hub to become healthy ..."
   foreach ($i in 1..30) {
-    docker exec $Name python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health')" *> $null
-    if ($LASTEXITCODE -eq 0) { break }
+    $h = (docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $Name 2>$null)
+    if ($h -eq 'healthy') { break }
+    if ($h -eq 'none') {
+      # image has no healthcheck; fall back to a quiet HTTP probe (2>$null so a
+      # not-ready-yet traceback is not promoted to a fatal error under -EA Stop)
+      docker exec $Name python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/health')" 2>$null | Out-Null
+      if ($LASTEXITCODE -eq 0) { break }
+    }
     Start-Sleep -Seconds 2
   }
 
