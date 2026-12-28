@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Online install:   .\install.ps1 install
-  Offline install:  .\install.ps1 install -Offline atyadb-sight-bundle-6.8.0.tgz
+  Offline install:  .\install.ps1 install -Offline atyadb-sight-bundle-6.9.0.tgz
   Make a bundle:    .\install.ps1 bundle          (run on an internet-connected machine)
 
   The bundle is the offline equivalent of a package repository: a tarball holding the hub's Docker
@@ -17,7 +17,7 @@ param(
   [Parameter(Position = 1)][string]$BundleOut,
   [string]$Offline,
   [int]$Port = $(if ($env:ATYADB_PORT) { [int]$env:ATYADB_PORT } else { 8080 }),
-  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '6.8.0' }),
+  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '6.9.0' }),
   [string]$Image = $(if ($env:ATYADB_IMAGE) { $env:ATYADB_IMAGE } else { 'atyadb-sight' }),
   [string]$Name = $(if ($env:ATYADB_NAME) { $env:ATYADB_NAME } else { 'atyadb-sight' }),
   [string]$Volume = $(if ($env:ATYADB_VOLUME) { $env:ATYADB_VOLUME } else { 'atyadb-sight-data' }),

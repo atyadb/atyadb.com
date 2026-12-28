@@ -20,13 +20,13 @@
 ; -----------------------------------------------------------------------------
 
 #define AppName        "AtyaDB Sight"
-#define AppVersion     "6.8.0"
+#define AppVersion     "6.9.0"
 #define AppPublisher   "AtyaDB"
 #define AppURL         "https://atyadb.com"
 #define AppPort        "8080"
 #define LocalURL       "http://localhost:" + AppPort + "/"
 #define InstallPs1     "install.ps1"
-; #define OfflineBundle "atyadb-sight-bundle-6.8.0.tgz"
+; #define OfflineBundle "atyadb-sight-bundle-6.9.0.tgz"
 
 [Setup]
 AppId={{B6E2F5A1-0D3C-4E2A-9A77-ATYADBSIGHT01}

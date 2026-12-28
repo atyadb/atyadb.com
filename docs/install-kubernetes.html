@@ -72,7 +72,7 @@
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Kubernetes</h1>
 <p>The Helm chart ships inside the image. Copy it out first:</p>
-<pre><code class="language-bash">docker create --name atyadb-sight-chart atyadb/atyadb-sight:6.8.0
+<pre><code class="language-bash">docker create --name atyadb-sight-chart atyadb/atyadb-sight:6.9.0
 docker cp atyadb-sight-chart:/opt/atyadb-sight/deploy/helm/atyadb-sight ./atyadb-sight
 docker rm atyadb-sight-chart
 </code></pre>
@@ -80,14 +80,14 @@ docker rm atyadb-sight-chart
 <pre><code class="language-bash">helm install atyadb-sight ./atyadb-sight \
   --namespace atyadb-sight --create-namespace \
   --set image.repository=atyadb/atyadb-sight \
-  --set image.tag=6.8.0
+  --set image.tag=6.9.0
 </code></pre>
 <p>Set both image values, because the chart's defaults expect an image in your own registry. When the install finishes, Helm prints the commands for reading the setup token and opening the hub.</p>
 <h2 id="publish-it-with-an-ingress">Publish it with an ingress</h2>
 <pre><code class="language-bash">helm upgrade --install atyadb-sight ./atyadb-sight \
   --namespace atyadb-sight \
   --set image.repository=atyadb/atyadb-sight \
-  --set image.tag=6.8.0 \
+  --set image.tag=6.9.0 \
   --set ingress.enabled=true \
   --set ingress.className=nginx \
   --set ingress.host=sight.company.com \
@@ -107,7 +107,7 @@ docker rm atyadb-sight-chart
 <tbody>
 <tr>
 <td><code>image.repository</code>, <code>image.tag</code></td>
-<td><code>atyadb/atyadb-sight</code>, <code>6.8.0</code></td>
+<td><code>atyadb/atyadb-sight</code>, <code>6.9.0</code></td>
 <td>The published image. Change the repository for a private registry.</td>
 </tr>
 <tr>

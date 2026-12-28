@@ -101,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 <tr>
 <td><code>-Tag T</code></td>
 <td>Image version</td>
-<td>6.8.0</td>
+<td>6.9.0</td>
 </tr>
 <tr>
 <td><code>-Name N</code></td>
@@ -122,7 +122,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </table></div>
 <p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>. The installer tells you which container or process holds a busy port; a leftover <code>dbpulse-hub</code> container from before the rename can be removed with <code>docker rm -f dbpulse-hub</code> (its data volume is kept).</p>
 <h2 id="use-docker-directly">Use Docker directly</h2>
-<pre><code class="language-powershell">docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
+<pre><code class="language-powershell">docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.9.0
 docker exec atyadb-sight cat /data/first-admin-token.txt
 </code></pre>
 <h2 id="good-to-know">Good to know</h2>

@@ -4,7 +4,7 @@ desc: Install AtyaDB Sight on Kubernetes with its Helm chart, including ingress,
 The Helm chart ships inside the image. Copy it out first:
 
 ```bash
-docker create --name atyadb-sight-chart atyadb/atyadb-sight:6.8.0
+docker create --name atyadb-sight-chart atyadb/atyadb-sight:6.9.0
 docker cp atyadb-sight-chart:/opt/atyadb-sight/deploy/helm/atyadb-sight ./atyadb-sight
 docker rm atyadb-sight-chart
 ```
@@ -15,7 +15,7 @@ docker rm atyadb-sight-chart
 helm install atyadb-sight ./atyadb-sight \
   --namespace atyadb-sight --create-namespace \
   --set image.repository=atyadb/atyadb-sight \
-  --set image.tag=6.8.0
+  --set image.tag=6.9.0
 ```
 
 Set both image values, because the chart's defaults expect an image in your own registry. When the install finishes, Helm prints the commands for reading the setup token and opening the hub.
@@ -26,7 +26,7 @@ Set both image values, because the chart's defaults expect an image in your own 
 helm upgrade --install atyadb-sight ./atyadb-sight \
   --namespace atyadb-sight \
   --set image.repository=atyadb/atyadb-sight \
-  --set image.tag=6.8.0 \
+  --set image.tag=6.9.0 \
   --set ingress.enabled=true \
   --set ingress.className=nginx \
   --set ingress.host=sight.company.com \
@@ -40,7 +40,7 @@ helm upgrade --install atyadb-sight ./atyadb-sight \
 
 | Value | Default | Notes |
 |---|---|---|
-| `image.repository`, `image.tag` | `atyadb/atyadb-sight`, `6.8.0` | The published image. Change the repository for a private registry. |
+| `image.repository`, `image.tag` | `atyadb/atyadb-sight`, `6.9.0` | The published image. Change the repository for a private registry. |
 | `imagePullSecret` | empty | Name of a pull secret for a private registry. |
 | `replicaCount` | `1` | Keep it at 1. The hub uses a single SQLite store. |
 | `env` | sign-in on | Any setting from [Configuration](configuration.html). |

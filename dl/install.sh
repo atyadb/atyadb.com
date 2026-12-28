@@ -2,7 +2,7 @@
 # AtyaDB Sight installer for Linux (Docker-based).
 #
 #   Online install:     ./install.sh install
-#   Offline install:    ./install.sh install --offline atyadb-sight-bundle-6.8.0.tgz
+#   Offline install:    ./install.sh install --offline atyadb-sight-bundle-6.9.0.tgz
 #   Make an air-gapped bundle (run on an internet-connected machine):
 #                       ./install.sh bundle
 #
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 IMAGE="${ATYADB_IMAGE:-atyadb-sight}"
-TAG="${ATYADB_TAG:-6.8.0}"
+TAG="${ATYADB_TAG:-6.9.0}"
 PORT="${ATYADB_PORT:-8080}"
 NAME="${ATYADB_NAME:-atyadb-sight}"
 VOLUME="${ATYADB_VOLUME:-atyadb-sight-data}"
