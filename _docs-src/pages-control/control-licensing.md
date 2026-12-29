@@ -3,6 +3,8 @@ desc: AtyaDB Control is priced per database server across three plans, with one 
 
 AtyaDB Control is licensed **per database server**. One database is free, with no time limit and no key. Pay when you add more.
 
+**Free 14-day Core trial.** Every fresh install runs the full **Core** plan free for 14 days — no key, and no limit on the number of servers you manage. The trial starts the first time you run it. When it ends, AtyaDB Control keeps managing one database for free; register a Core key to keep managing more. The trial does not include the Agentic AI add-on, which always needs a Core + AI or Suite key.
+
 ## Plans
 
 | Plan | Per server / month | Includes |
@@ -19,7 +21,7 @@ Paying for a year gives you two months free. Full pricing is on the [pricing pag
 
 ## How activation works
 
-1. **Start free.** Install and manage one database server with no key.
+1. **Try it free.** Install and run it: the first 14 days unlock the full Core plan with no limit on servers, no key needed. After that, one database stays free.
 2. **Request a licence.** Pick a plan and email us your details; we send an invoice or payment link.
 3. **Activate your key.** You receive a signed key. In the app, open **Settings → Licences → Register key**, paste it, and your allowance goes up immediately.
 
