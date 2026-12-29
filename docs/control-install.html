@@ -84,14 +84,15 @@ less install-control.sh        # read it before you run it
 sh install-control.sh install
 </code></pre>
 <h2 id="windows-native">Windows — native app (no Docker)</h2>
-<p>A single self-contained executable compiled with Nuitka — no Python and no Docker Desktop required.</p>
+<p>A self-contained Windows app compiled with Nuitka — no Python and no Docker Desktop required. It ships as a <strong>.zip</strong> (a folder with the app and its runtime, rather than a single self-extracting <code>.exe</code>) so it starts instantly and is far less likely to trip antivirus.</p>
 <ol>
-<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.exe">AtyaDB-Control-0.17.0-windows-x64.exe</a> (Windows 10/11 64-bit, ~44&nbsp;MB).</li>
-<li><strong>Run it.</strong> Double-click the file. The first launch takes ~10&ndash;20&nbsp;s while it unpacks, then your browser opens at <strong>http://localhost:8090</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn — choose <strong>More info &rarr; Run anyway</strong>.</li>
+<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.zip">AtyaDB-Control-0.17.0-windows-x64.zip</a> (Windows 10/11 64-bit, ~73&nbsp;MB).</li>
+<li><strong>Unzip it</strong> to a folder you want to keep it in (for example your user folder) — right-click the <code>.zip</code> &rarr; <em>Extract All</em>. You get an <code>AtyaDB-Control</code> folder.</li>
+<li><strong>Run</strong> <code>AtyaDB-Control\AtyaDB-Control.exe</code>. Your browser opens at <strong>http://localhost:8090</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn — choose <strong>More info &rarr; Run anyway</strong>.</li>
 <li><strong>Claim the app</strong> with the one-time setup code written on first run to <code>%LOCALAPPDATA%\AtyaDB-Control\first-admin-setup-code.txt</code>:
 <pre><code class="language-powershell">notepad "$env:LOCALAPPDATA\AtyaDB-Control\first-admin-setup-code.txt"</code></pre></li>
 </ol>
-<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB-Control</code>. Set <code>ATYADB_PORT</code> before launching to use another port. To stop it, close the browser tab and end the <code>run_native</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
+<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB-Control</code> (separate from the unzipped folder, so you can move or replace the app without losing data). Set <code>ATYADB_PORT</code> before launching to use another port. To stop it, close the browser tab and end the <code>AtyaDB-Control</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
 <h2 id="windows">Windows — Docker</h2>
 <p><strong>Prerequisites:</strong> <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> installed <strong>and running</strong> (tray icon showing <em>Running</em>) with the WSL 2 backend; host <strong>port 8090</strong> free (the installer stops and names any container or process already using it — a legacy <code>virtual-dba</code> container from before the rename can be removed with <code>docker rm -f virtual-dba</code>, or pass <code>-Port &lt;N&gt;</code>); and run PowerShell from the folder where you downloaded <code>install-control.ps1</code>, not <code>C:\Windows\System32</code>.</p>
 <p>Then run the PowerShell installer:</p>

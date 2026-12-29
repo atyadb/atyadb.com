@@ -71,16 +71,17 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Windows</h1>
-<p>Two ways to run AtyaDB Sight on Windows: the <a href="#native">native app</a> (a single <code>.exe</code>, no Docker) or the <a href="#use-the-installer-script">Docker installer</a>. The native app is the quickest way to try Sight on a desktop; Docker is best for a machine that must always run or for production.</p>
+<p>Two ways to run AtyaDB Sight on Windows: the <a href="#native">native app</a> (a <code>.zip</code>, no Docker) or the <a href="#use-the-installer-script">Docker installer</a>. The native app is the quickest way to try Sight on a desktop; Docker is best for a machine that must always run or for production.</p>
 <h2 id="native">Run the native app (no Docker)</h2>
-<p>A single self-contained executable compiled with Nuitka &mdash; no Python and no Docker Desktop required.</p>
+<p>A self-contained Windows app compiled with Nuitka &mdash; no Python and no Docker Desktop required. It ships as a <strong>.zip</strong> (a folder with the app and its runtime, rather than a single self-extracting <code>.exe</code>) so it starts instantly and is far less likely to trip antivirus.</p>
 <ol>
-<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.exe">AtyaDB-Sight-6.9.0-windows-x64.exe</a> (Windows 10/11 64-bit, ~45&nbsp;MB).</li>
-<li><strong>Run it.</strong> Double-click the file. The first launch takes ~10&ndash;20&nbsp;s while it unpacks, then your browser opens at <strong>http://localhost:8080</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn &mdash; choose <strong>More info &rarr; Run anyway</strong>.</li>
+<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.zip">AtyaDB-Sight-6.9.0-windows-x64.zip</a> (Windows 10/11 64-bit, ~70&nbsp;MB).</li>
+<li><strong>Unzip it</strong> to a folder you want to keep it in (for example your user folder) &mdash; right-click the <code>.zip</code> &rarr; <em>Extract All</em>. You get an <code>AtyaDB-Sight</code> folder.</li>
+<li><strong>Run</strong> <code>AtyaDB-Sight\AtyaDB-Sight.exe</code>. Your browser opens at <strong>http://localhost:8080</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn &mdash; choose <strong>More info &rarr; Run anyway</strong>.</li>
 <li><strong>Create your admin account</strong> with the setup token written on first run to <code>%LOCALAPPDATA%\AtyaDB\first-admin-token.txt</code>:
 <pre><code class="language-powershell">notepad "$env:LOCALAPPDATA\AtyaDB\first-admin-token.txt"</code></pre></li>
 </ol>
-<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB</code>. To use a different port, set <code>ATYADB_PORT</code> before launching, e.g. <code>$env:ATYADB_PORT=9000</code>. To stop it, close the browser tab and end the <code>run_native</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
+<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB</code> (separate from the unzipped folder, so you can move or replace the app without losing data). To use a different port, set <code>ATYADB_PORT</code> before launching, e.g. <code>$env:ATYADB_PORT=9000</code>. To stop it, close the browser tab and end the <code>AtyaDB-Sight</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
 <h2 id="prerequisites">Docker install &mdash; prerequisites</h2>
 <p>Before you run the installer, make sure:</p>
 <ul>

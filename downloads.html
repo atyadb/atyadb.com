@@ -131,9 +131,9 @@
   </div>
 
   <h2 class="h" id="native">Or run it natively on Windows — no Docker</h2>
-  <p class="muted">A single self-contained Windows executable (compiled with Nuitka). No Python and no Docker Desktop — download, run, and it opens at <strong style="color:#fff">http://localhost:8080</strong>. First launch takes ~10–20 s to unpack.</p>
-  <p><a class="dlbtn" href="https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.exe" download>Download AtyaDB Sight 6.9.0 for Windows (.exe, ~45 MB)</a></p>
-  <p class="muted">Windows 10/11 64-bit. This build is not yet code-signed, so SmartScreen may warn on first run — choose <strong style="color:#fff">More info &rarr; Run anyway</strong>. See the <a href="docs/install-windows.html#native">Windows install guide</a> for the setup token and details.</p>
+  <p class="muted">A self-contained Windows app (compiled with Nuitka). No Python and no Docker Desktop — unzip and run <code>AtyaDB-Sight.exe</code>, and it opens at <strong style="color:#fff">http://localhost:8080</strong>. Starts straight away — nothing is unpacked to a temp folder.</p>
+  <p><a class="dlbtn" href="https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.zip">Download AtyaDB Sight 6.9.0 for Windows (.zip, ~70 MB)</a></p>
+  <p class="muted">Windows 10/11 64-bit. Unzip to a folder you keep (e.g. your user folder), then run <code>AtyaDB-Sight\AtyaDB-Sight.exe</code>. This build is not yet code-signed, so SmartScreen may warn on first run — choose <strong style="color:#fff">More info &rarr; Run anyway</strong>. See the <a href="docs/install-windows.html#native">Windows install guide</a> for the setup token and details.</p>
 
   <h2 class="h" id="releases">All releases</h2>
   <p class="muted">Every AtyaDB Sight server build for Windows, Linux and Kubernetes. Filter by platform or type, or search for a version.</p>
@@ -194,7 +194,7 @@ function copyPull(id, b){ try{ navigator.clipboard.writeText(document.getElement
 
 /* ---- release data (dates from the product release commits) --------------- */
 var RELEASES = [
-  {date:'2026-12-29', version:'6.9.0',  platform:'Windows (native .exe)', type:'Native app',      get:{label:'Download .exe', href:'https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.exe', download:true}, notes:'docs/releases.html#690'},
+  {date:'2026-12-29', version:'6.9.0',  platform:'Windows (native zip)',  type:'Native app',      get:{label:'Download .zip', href:'https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.zip'}, notes:'docs/releases.html#690'},
   {date:'2026-12-29', version:'6.9.0',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'docs/releases.html#690'},
   {date:'2026-12-29', version:'6.9.0',  platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install.ps1', download:true},     notes:'docs/releases.html#690'},
   {date:'2026-12-29', version:'6.9.0',  platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install.sh', download:true},      notes:'docs/releases.html#690'},
