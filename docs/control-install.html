@@ -83,7 +83,16 @@
 less install-control.sh        # read it before you run it
 sh install-control.sh install
 </code></pre>
-<h2 id="windows">Windows</h2>
+<h2 id="windows-native">Windows — native app (no Docker)</h2>
+<p>A single self-contained executable compiled with Nuitka — no Python and no Docker Desktop required.</p>
+<ol>
+<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.exe">AtyaDB-Control-0.17.0-windows-x64.exe</a> (Windows 10/11 64-bit, ~44&nbsp;MB).</li>
+<li><strong>Run it.</strong> Double-click the file. The first launch takes ~10&ndash;20&nbsp;s while it unpacks, then your browser opens at <strong>http://localhost:8090</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn — choose <strong>More info &rarr; Run anyway</strong>.</li>
+<li><strong>Claim the app</strong> with the one-time setup code written on first run to <code>%LOCALAPPDATA%\AtyaDB-Control\first-admin-setup-code.txt</code>:
+<pre><code class="language-powershell">notepad "$env:LOCALAPPDATA\AtyaDB-Control\first-admin-setup-code.txt"</code></pre></li>
+</ol>
+<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB-Control</code>. Set <code>ATYADB_PORT</code> before launching to use another port. To stop it, close the browser tab and end the <code>run_native</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
+<h2 id="windows">Windows — Docker</h2>
 <p><strong>Prerequisites:</strong> <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> installed <strong>and running</strong> (tray icon showing <em>Running</em>) with the WSL 2 backend; host <strong>port 8090</strong> free (the installer stops and names any container or process already using it — a legacy <code>virtual-dba</code> container from before the rename can be removed with <code>docker rm -f virtual-dba</code>, or pass <code>-Port &lt;N&gt;</code>); and run PowerShell from the folder where you downloaded <code>install-control.ps1</code>, not <code>C:\Windows\System32</code>.</p>
 <p>Then run the PowerShell installer:</p>
 <pre><code class="language-powershell">Invoke-WebRequest https://atyadb.com/dl/install-control.ps1 -OutFile install-control.ps1
@@ -107,7 +116,7 @@ docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --
 <p>Your data is in the <code>atyadb-control-data</code> volume, so it survives recreating the container. See the <a href="control-releases.html">release notes</a> for what changes between versions.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-provisioning.html"><small>Previous</small>Design a new database</a><a class="nx" href="control-admin.html"><small>Next</small>Users, roles and approvals</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#linux">Linux</a><a href="#windows">Windows</a><a href="#first-sign-in">First sign-in</a><a href="#put-it-behind-https">Put it behind HTTPS</a><a href="#upgrade">Upgrade</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#linux">Linux</a><a href="#windows-native">Windows (native)</a><a href="#windows">Windows (Docker)</a><a href="#first-sign-in">First sign-in</a><a href="#put-it-behind-https">Put it behind HTTPS</a><a href="#upgrade">Upgrade</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>

@@ -44,6 +44,7 @@
   .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
   .pill.img{color:#8fd6c4;border-color:#20514a;background:rgba(56,214,176,.08)}
   .pill.scr{color:#9cc2ff;border-color:#27406e;background:rgba(79,140,255,.08)}
+  .pill.nat{color:#aef0c4;border-color:#2b6a46;background:rgba(80,220,140,.08)}
   .dlbtn{display:inline-block;background:var(--brand);color:#fff;padding:7px 14px;border-radius:7px;font-weight:600;font-size:13px;border:none;cursor:pointer}
   .dlbtn:hover{text-decoration:none;filter:brightness(1.08)}
   .dt-bot{margin-top:6px;color:var(--muted);font-size:13px}
@@ -129,6 +130,11 @@
     <button onclick="copyPull('pullControl',this)">Copy</button>
   </div>
 
+  <h2 class="h" id="native">Or run it natively on Windows — no Docker</h2>
+  <p class="muted">A single self-contained Windows executable (compiled with Nuitka). No Python and no Docker Desktop — download, run, and it opens at <strong style="color:#fff">http://localhost:8090</strong>. First launch takes ~10–20 s to unpack.</p>
+  <p><a class="dlbtn" href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.exe" download>Download AtyaDB Control 0.17.0 for Windows (.exe, ~44 MB)</a></p>
+  <p class="muted">Windows 10/11 64-bit. This build is not yet code-signed, so SmartScreen may warn on first run — choose <strong style="color:#fff">More info &rarr; Run anyway</strong>. See the <a href="docs/control-install.html#windows-native">Windows install guide</a> for the first-run setup code and details.</p>
+
   <h2 class="h" id="releases">All releases</h2>
   <p class="muted">Every AtyaDB Control server build for Windows and Linux. Filter by platform or type, or search for a version.</p>
 
@@ -188,6 +194,7 @@ function copyPull(id, b){ try{ navigator.clipboard.writeText(document.getElement
 
 /* ---- release data (dates from the product release commits) --------------- */
 var RELEASES = [
+  {date:'2026-12-29', version:'0.17.0', platform:'Windows (native .exe)', type:'Native app',      get:{label:'Download .exe', href:'https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.exe', download:true}, notes:'docs/control-releases.html#0170'},
   {date:'2026-12-29', version:'0.17.0', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0170'},
   {date:'2026-12-29', version:'0.17.0', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/control-releases.html#0170'},
   {date:'2026-12-29', version:'0.17.0', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/control-releases.html#0170'},
@@ -199,7 +206,7 @@ var RELEASES = [
   {date:'2026-12-25', version:'0.16.1', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0161'},
   {date:'2026-12-25', version:'0.16.0', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0160'}
 ];
-var PILL = {'Container image':'img','Installer script':'scr'};
+var PILL = {'Container image':'img','Installer script':'scr','Native app':'nat'};
 
 var sortKey = 'date', sortDir = -1, page = 1;
 var body = document.getElementById('relBody');

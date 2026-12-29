@@ -71,7 +71,17 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Windows</h1>
-<h2 id="prerequisites">Prerequisites</h2>
+<p>Two ways to run AtyaDB Sight on Windows: the <a href="#native">native app</a> (a single <code>.exe</code>, no Docker) or the <a href="#use-the-installer-script">Docker installer</a>. The native app is the quickest way to try Sight on a desktop; Docker is best for a machine that must always run or for production.</p>
+<h2 id="native">Run the native app (no Docker)</h2>
+<p>A single self-contained executable compiled with Nuitka &mdash; no Python and no Docker Desktop required.</p>
+<ol>
+<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/sight-v6.9.0/AtyaDB-Sight-6.9.0-windows-x64.exe">AtyaDB-Sight-6.9.0-windows-x64.exe</a> (Windows 10/11 64-bit, ~45&nbsp;MB).</li>
+<li><strong>Run it.</strong> Double-click the file. The first launch takes ~10&ndash;20&nbsp;s while it unpacks, then your browser opens at <strong>http://localhost:8080</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn &mdash; choose <strong>More info &rarr; Run anyway</strong>.</li>
+<li><strong>Create your admin account</strong> with the setup token written on first run to <code>%LOCALAPPDATA%\AtyaDB\first-admin-token.txt</code>:
+<pre><code class="language-powershell">notepad "$env:LOCALAPPDATA\AtyaDB\first-admin-token.txt"</code></pre></li>
+</ol>
+<p>Data lives in <code>%LOCALAPPDATA%\AtyaDB</code>. To use a different port, set <code>ATYADB_PORT</code> before launching, e.g. <code>$env:ATYADB_PORT=9000</code>. To stop it, close the browser tab and end the <code>run_native</code> process from Task Manager. For a server that must always run, use Docker or Linux instead.</p>
+<h2 id="prerequisites">Docker install &mdash; prerequisites</h2>
 <p>Before you run the installer, make sure:</p>
 <ul>
 <li><strong>Docker Desktop is installed <em>and running</em>.</strong> AtyaDB Sight runs as a container, so <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> must be installed and started — its tray icon showing <strong>Running</strong> — with Linux containers (the default). "Installed but not started" is the most common cause of a failed install; the installer now stops with a clear message if the engine is not running.</li>
@@ -136,7 +146,7 @@ docker exec atyadb-sight cat /data/first-admin-token.txt
 <p>The data volume is kept. <code>docker volume rm atyadb-sight-data</code> deletes it for good.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-linux.html"><small>Previous</small>Linux</a><a class="nx" href="install-kubernetes.html"><small>Next</small>Kubernetes</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#prerequisites">Prerequisites</a><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#native">Run the native app</a><a href="#prerequisites">Docker prerequisites</a><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
