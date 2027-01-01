@@ -70,13 +70,13 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Control / Administration</div>
 <h1>Install and upgrade</h1>
-<p>AtyaDB Control runs as a single Docker container on <strong>port 8090</strong>, holding its own data in a volume. Nothing is installed on your database servers. The current version is <strong>0.17.0</strong>.</p>
+<p>AtyaDB Control runs as a single Docker container on <strong>port 8090</strong>, holding its own data in a volume. Nothing is installed on your database servers. The current version is <strong>0.18.0</strong>.</p>
 <h2 id="linux">Linux</h2>
 <pre><code class="language-bash">docker run -d --name atyadb-control \
   -p 8090:8090 \
   -v atyadb-control-data:/data \
   --restart unless-stopped \
-  atyadb/atyadb-control:0.17.0
+  atyadb/atyadb-control:0.18.0
 </code></pre>
 <p>Or use the installer script, which pulls the image, starts the container, waits until it is healthy and prints the setup code:</p>
 <pre><code class="language-bash">curl -fsSL https://atyadb.com/dl/install-control.sh -o install-control.sh
@@ -86,7 +86,7 @@ sh install-control.sh install
 <h2 id="windows-native">Windows — native app (no Docker)</h2>
 <p>A self-contained Windows app compiled with Nuitka — no Python and no Docker Desktop required. It ships as a <strong>.zip</strong> (a folder with the app and its runtime, rather than a single self-extracting <code>.exe</code>) so it starts instantly and is far less likely to trip antivirus.</p>
 <ol>
-<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.17.0/AtyaDB-Control-0.17.0-windows-x64.zip">AtyaDB-Control-0.17.0-windows-x64.zip</a> (Windows 10/11 64-bit, ~73&nbsp;MB).</li>
+<li><strong>Download</strong> <a href="https://github.com/atyadb/atyadb.com/releases/download/control-v0.18.0/AtyaDB-Control-0.18.0-windows-x64.zip">AtyaDB-Control-0.18.0-windows-x64.zip</a> (Windows 10/11 64-bit, ~73&nbsp;MB).</li>
 <li><strong>Unzip it</strong> to a folder you want to keep it in (for example your user folder) — right-click the <code>.zip</code> &rarr; <em>Extract All</em>. You get an <code>AtyaDB-Control</code> folder.</li>
 <li><strong>Run</strong> <code>AtyaDB-Control\AtyaDB-Control.exe</code>. Your browser opens at <strong>http://localhost:8090</strong>. Because the build is not yet code-signed, Windows SmartScreen may warn — choose <strong>More info &rarr; Run anyway</strong>.</li>
 <li><strong>Claim the app</strong> with the one-time setup code written on first run to <code>%LOCALAPPDATA%\AtyaDB-Control\first-admin-setup-code.txt</code>:
@@ -100,7 +100,7 @@ sh install-control.sh install
 notepad install-control.ps1        # read it before you run it
 powershell -ExecutionPolicy Bypass -File .\install-control.ps1 install
 </code></pre>
-<p>It pulls <code>atyadb/atyadb-control:0.17.0</code>, starts the container and prints the address and the one-time setup code. Options mirror the Sight installer (<code>-Port</code>, <code>-Tag</code>, <code>-Name</code>, <code>-Registry</code>, <code>-Offline</code>); the defaults are port 8090, name <code>atyadb-control</code>, volume <code>atyadb-control-data</code>. The <a href="/downloads-control.html">downloads page</a> has the installers and release files.</p>
+<p>It pulls <code>atyadb/atyadb-control:0.18.0</code>, starts the container and prints the address and the one-time setup code. Options mirror the Sight installer (<code>-Port</code>, <code>-Tag</code>, <code>-Name</code>, <code>-Registry</code>, <code>-Offline</code>); the defaults are port 8090, name <code>atyadb-control</code>, volume <code>atyadb-control-data</code>. The <a href="/downloads-control.html">downloads page</a> has the installers and release files.</p>
 <h2 id="first-sign-in">First sign-in</h2>
 <p>The app needs a one-time <strong>setup code</strong> before anyone can claim it:</p>
 <pre><code class="language-bash">docker exec atyadb-control python -m app.auth setup-code
@@ -110,16 +110,16 @@ powershell -ExecutionPolicy Bypass -File .\install-control.ps1 install
 <p>If people reach AtyaDB Control over a network, run it behind a reverse proxy with HTTPS and a real certificate. The <a href="/docs/deployment.html">production deployment guide</a> covers the proxy, certificates and hardening; the same pattern applies here, on port 8090.</p>
 <h2 id="upgrade">Upgrade</h2>
 <p>Pin a version number in production — the <code>latest</code> tag moves with each release. To upgrade, back up the data volume, pull the new image and recreate the container:</p>
-<pre><code class="language-bash">docker pull atyadb/atyadb-control:0.17.0
+<pre><code class="language-bash">docker pull atyadb/atyadb-control:0.18.0
 docker rm -f atyadb-control
-docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --restart unless-stopped atyadb/atyadb-control:0.17.0
+docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --restart unless-stopped atyadb/atyadb-control:0.18.0
 </code></pre>
 <p>Your data is in the <code>atyadb-control-data</code> volume, so it survives recreating the container. See the <a href="control-releases.html">release notes</a> for what changes between versions.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-provisioning.html"><small>Previous</small>Design a new database</a><a class="nx" href="control-admin.html"><small>Next</small>Users, roles and approvals</a></nav>
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#linux">Linux</a><a href="#windows-native">Windows (native)</a><a href="#windows">Windows (Docker)</a><a href="#first-sign-in">First sign-in</a><a href="#put-it-behind-https">Put it behind HTTPS</a><a href="#upgrade">Upgrade</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2027</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

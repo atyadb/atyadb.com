@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Online install:   .\install-control.ps1 install
-  Offline install:  .\install-control.ps1 install -Offline atyadb-control-bundle-0.17.0.tgz
+  Offline install:  .\install-control.ps1 install -Offline atyadb-control-bundle-0.18.0.tgz
   Make a bundle:    .\install-control.ps1 bundle          (run on an internet-connected machine)
 
   AtyaDB Control is the automation product (scan -> analyse -> fix with approvals, provisioning,
@@ -17,7 +17,7 @@ param(
   [Parameter(Position = 1)][string]$BundleOut,
   [string]$Offline,
   [int]$Port = $(if ($env:ATYADB_PORT) { [int]$env:ATYADB_PORT } else { 8090 }),
-  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '0.17.0' }),
+  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '0.18.0' }),
   [string]$Image = $(if ($env:ATYADB_IMAGE) { $env:ATYADB_IMAGE } else { 'atyadb-control' }),
   [string]$Name = $(if ($env:ATYADB_NAME) { $env:ATYADB_NAME } else { 'atyadb-control' }),
   [string]$Volume = $(if ($env:ATYADB_VOLUME) { $env:ATYADB_VOLUME } else { 'atyadb-control-data' }),

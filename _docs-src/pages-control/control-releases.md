@@ -1,13 +1,18 @@
 title: Release notes
 desc: What changed in recent versions of AtyaDB Control, and how to upgrade.
 
-The current version is **0.17.0**. AtyaDB Control is licensed per server — see [pricing](/pricing.html#control). Back up the data volume before upgrading, then pull the new image and recreate the container.
+The current version is **0.18.0**. AtyaDB Control is licensed per server — see [pricing](/pricing.html#control). Back up the data volume before upgrading, then pull the new image and recreate the container.
 
 ```bash
-docker pull atyadb/atyadb-control:0.17.0
+docker pull atyadb/atyadb-control:0.18.0
 ```
 
 Pin a version number in production; the `latest` tag moves with each release. See [Install and upgrade](control-install.html#upgrade) for the full steps.
+
+## 0.18.0
+
+- **Encrypted backups.** A backup policy can encrypt its files with AES-256-GCM. An administrator creates the key and saves a recovery key, which opens the backups even if the installation is lost. If a file cannot be encrypted, the backup fails; it is never kept unencrypted instead. SQL Server encrypts its own files with a certificate you name. It is off until you turn it on. See [Encrypted backups](control-backups.html#encrypted-backups).
+- **Alerts for new findings.** Slack, Microsoft Teams and webhook channels can report new findings: one message per scan, worst first, from the severity you choose. Existing channels do not get them until you edit the channel and tick **New findings**. See [Notifications](control-admin.html#notifications).
 
 ## 0.17.0
 

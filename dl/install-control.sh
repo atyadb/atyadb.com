@@ -2,7 +2,7 @@
 # AtyaDB Control installer for Linux (Docker-based).
 #
 #   Online install:     ./install-control.sh install
-#   Offline install:    ./install-control.sh install --offline atyadb-control-bundle-0.17.0.tgz
+#   Offline install:    ./install-control.sh install --offline atyadb-control-bundle-0.18.0.tgz
 #   Make an air-gapped bundle (run on an internet-connected machine):
 #                       ./install-control.sh bundle
 #
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 IMAGE="${ATYADB_IMAGE:-atyadb-control}"
-TAG="${ATYADB_TAG:-0.17.0}"
+TAG="${ATYADB_TAG:-0.18.0}"
 PORT="${ATYADB_PORT:-8090}"
 NAME="${ATYADB_NAME:-atyadb-control}"
 VOLUME="${ATYADB_VOLUME:-atyadb-control-data}"

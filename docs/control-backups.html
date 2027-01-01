@@ -85,6 +85,30 @@
 </div>
 <h2 id="restore-drills">Restore drills</h2>
 <p>A restore drill stands up a throwaway target, restores the chosen backup into it, checks the result and tears it down — so you learn whether the backup can actually be recovered, and roughly how long it takes, without touching production.</p>
+<h2 id="encrypted-backups">Encrypted backups</h2>
+<p>From version 0.18.0, AtyaDB Control can encrypt backup files with AES-256-GCM. It is off by default.</p>
+<ol>
+<li>An administrator opens <strong>Backups</strong> and creates the backup key.</li>
+<li>Save the <strong>recovery key</strong> somewhere else, such as a password manager.</li>
+<li>Tick <strong>Encrypt the backup files</strong> in each server's policy. Backups made from then on end in <code>.atya</code>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the installation is lost, nobody can open its encrypted backups without the recovery key.</p>
+</div>
+<ul>
+<li>Use a backup folder <strong>outside the data folder</strong>. The data folder also holds the key, so a copy of the whole folder would contain both.</li>
+<li>An unencrypted copy is in the backup folder while a backup or restore drill runs, so leave room for both files. It is deleted afterwards.</li>
+<li>If a file cannot be encrypted, the backup fails. It is never kept unencrypted instead.</li>
+<li>The backup key cannot be replaced yet.</li>
+<li><strong>SQL Server</strong> encrypts its own files with a certificate on that server, which you name in the policy. Back up the certificate and its private key too. Restore drills cannot test these backups.</li>
+</ul>
+<p>To restore a backup by hand, decrypt it first. This needs only the image and the recovery key:</p>
+<pre><code class="language-bash">docker run --rm -it --user 0 -v /srv/db-backups:/backups atyadb/atyadb-control:0.18.0 \
+  python -W ignore -m app.backups.vault decrypt \
+  /backups/orders/20270102T010000.dump.atya /backups/orders.dump
+</code></pre>
+<p>With the Windows app, run <code>AtyaDB-Control.exe --decrypt-backup &lt;file.atya&gt; &lt;output&gt;</code>.</p>
 <h2 id="policies-and-retention">Policies and retention</h2>
 <p>The backup policy controls the folder, the allowed window and the backup type, and these are honoured on every run. Keep backups off the database host where you can, and apply your own retention to the destination.</p>
 <h2 id="across-engines">Across engines</h2>
@@ -117,9 +141,9 @@
 <p>Backups and restores run through an executor login you control and are recorded in the <a href="control-admin.html#audit-log">audit log</a>.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-maintenance.html"><small>Previous</small>Maintenance, clean-up and passwords</a><a class="nx" href="control-failover.html"><small>Next</small>Failover and switchovers</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#scheduled-backups">Scheduled backups</a><a href="#restore-drills">Restore drills</a><a href="#policies-and-retention">Policies and retention</a><a href="#across-engines">Across engines</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#scheduled-backups">Scheduled backups</a><a href="#restore-drills">Restore drills</a><a href="#encrypted-backups">Encrypted backups</a><a href="#policies-and-retention">Policies and retention</a><a href="#across-engines">Across engines</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2027</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

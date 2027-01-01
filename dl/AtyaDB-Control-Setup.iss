@@ -18,13 +18,13 @@
 ; -----------------------------------------------------------------------------
 
 #define AppName        "AtyaDB Control"
-#define AppVersion     "0.17.0"
+#define AppVersion     "0.18.0"
 #define AppPublisher   "AtyaDB"
 #define AppURL         "https://atyadb.com"
 #define AppPort        "8090"
 #define LocalURL       "http://localhost:" + AppPort + "/"
 #define InstallPs1     "install-control.ps1"
-; #define OfflineBundle "atyadb-control-bundle-0.17.0.tgz"
+; #define OfflineBundle "atyadb-control-bundle-0.18.0.tgz"
 
 [Setup]
 AppId={{C7F3A6B2-1E4D-4F3B-8B88-ATYADBCTRL001}

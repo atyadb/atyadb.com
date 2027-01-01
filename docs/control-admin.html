@@ -178,11 +178,18 @@
 <li><strong>Complete.</strong> Requests, approvals, account changes and settings changes are all captured.</li>
 </ul>
 <p>The audit log is also reachable through the <a href="control-api.html">API</a> for your own automation and archiving.</p>
+<h2 id="notifications">Notifications</h2>
+<p>AtyaDB Control can send messages to Slack, Microsoft Teams or a webhook. Add a channel under <strong>Notifications</strong>, and choose which events it gets and for which servers.</p>
+<ul>
+<li><strong>Proposals:</strong> created, approved, rejected, executed, failed, rolled back or cancelled.</li>
+<li><strong>New findings</strong> (from 0.18.0): one message per scan, worst first. Each channel has its own lowest severity, high by default. Findings that come back or get worse count too, but one that keeps coming and going alerts at most once in 6 hours unless it got worse.</li>
+</ul>
+<p>Messages hold titles, severities and object names. Evidence, which can contain query text, is not sent. Alerts come from scans, so a server that cannot be scanned does not send one.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-install.html"><small>Previous</small>Install and upgrade</a><a class="nx" href="control-licensing.html"><small>Next</small>Licences and plans</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#roles">Roles</a><a href="#signing-in">Signing in</a><a href="#single-sign-on-sso">Single sign-on (SSO)</a><a href="#who-can-approve">Who can approve</a><a href="#audit-log">Audit log</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#roles">Roles</a><a href="#signing-in">Signing in</a><a href="#single-sign-on-sso">Single sign-on (SSO)</a><a href="#who-can-approve">Who can approve</a><a href="#audit-log">Audit log</a><a href="#notifications">Notifications</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2027</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

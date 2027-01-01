@@ -61,3 +61,12 @@ Every scan, decision and change is recorded, with the name of the person who pro
 - **Complete.** Requests, approvals, account changes and settings changes are all captured.
 
 The audit log is also reachable through the [API](control-api.html) for your own automation and archiving.
+
+## Notifications
+
+AtyaDB Control can send messages to Slack, Microsoft Teams or a webhook. Add a channel under **Notifications**, and choose which events it gets and for which servers.
+
+- **Proposals:** created, approved, rejected, executed, failed, rolled back or cancelled.
+- **New findings** (from 0.18.0): one message per scan, worst first. Each channel has its own lowest severity, high by default. Findings that come back or get worse count too, but one that keeps coming and going alerts at most once in 6 hours unless it got worse.
+
+Messages hold titles, severities and object names. Evidence, which can contain query text, is not sent. Alerts come from scans, so a server that cannot be scanned does not send one.
