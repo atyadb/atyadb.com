@@ -210,6 +210,18 @@
   </div></div>
 </section>
 
+<!-- BACKUPS AND ALERTS -->
+<section id="backups-alerts">
+  <div class="wrap">
+    <h2 class="sec">Protected backups, and news when it matters</h2>
+    <p class="sec-sub">Included in every plan. You turn on the parts you need.</p>
+    <div class="grid agents" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg><h3>Encrypted backups</h3><p>Backup files can be encrypted with AES-256. You keep a recovery key, so you can still open them if that installation is lost. <a href="/docs/control-backups.html#encrypted-backups">How it works</a></p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><h3>Alerts for new findings</h3><p>Get one message per scan in Slack, Microsoft Teams or a webhook, from the severity you choose. Query text is not sent. <a href="/docs/control-admin.html#notifications">Set up alerts</a></p></div>
+    </div>
+  </div>
+</section>
+
 <!-- TERMS -->
 <section id="terms">
   <div class="wrap">
@@ -270,12 +282,14 @@
         <tr><th scope="row">Accounts and password rotation</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Old-data clean-up</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Encrypted backups <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Alerts for new findings</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Switchover and replica plans <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Designs for new databases <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
         <tr><th scope="row">Agentic AI investigation <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
       </tbody></table></div>
     <ol class="notes">
-      <li>SQL Server writes its own backup file. For the other engines, the file is saved where AtyaDB Control runs. Always test a restore before you rely on a backup.</li>
+      <li>SQL Server writes its own backup file. For the other engines, the file is saved where AtyaDB Control runs. SQL Server also encrypts its own backups, with a certificate on that server, and restore drills can&rsquo;t test those. Its Express and Web editions can&rsquo;t encrypt backups. Always test a restore before you rely on a backup.</li>
       <li>After two approvals, AtyaDB Control runs the steps it can and pauses for the ones your team does on the servers. Planned switchovers were tested on real MySQL 8.4 and MariaDB 11.8 servers. Try the other engines, and emergency failovers, on a test system first.</li>
       <li>You get a design, a cost estimate and deployment files. Your team runs them with its own tools, such as Terraform.</li>
       <li>Included in Core + AI and Suite. In Core, built-in rules do the analysis.</li>
